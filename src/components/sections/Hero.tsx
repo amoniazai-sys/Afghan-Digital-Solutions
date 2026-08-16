@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import AnimatedBadge from '@/components/AnimatedBadge';
 import FadeIn from '@/components/FadeIn';
 import { useLanguage } from '@/context/LanguageContext';
@@ -47,8 +48,17 @@ const Hero: React.FC = () => {
             animate="visible"
             className="flex flex-col gap-8"
           >
-            {/* Badge */}
-            <motion.div variants={itemVariants}>
+            {/* Logo & Badge */}
+            <motion.div variants={itemVariants} className="flex items-center gap-4">
+              <div className="relative w-16 h-16">
+                <Image
+                  src="/logo-ads.png"
+                  alt="Afghan Design Solutions"
+                  width={64}
+                  height={64}
+                  className="object-contain"
+                />
+              </div>
               <AnimatedBadge text={t('hero.badge')} />
             </motion.div>
 
@@ -95,10 +105,18 @@ const Hero: React.FC = () => {
               {/* Main Image Container */}
               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-cyan-primary/30 glass">
                 <div className="w-full h-full bg-gradient-to-br from-dark-surface to-dark-surface-light flex items-center justify-center">
-                  {/* Placeholder for hero image - in production, replace with actual image */}
-                  <div className="text-center text-gray-text-muted">
-                    <div className="text-6xl mb-4">🚀</div>
-                    <p className="text-lg">Premium Design Studio</p>
+                  {/* Placeholder for hero image */}
+                  <div className="text-center">
+                    <div className="relative w-32 h-32 mx-auto mb-4">
+                      <Image
+                        src="/logo-ads.png"
+                        alt="Afghan Design Solutions"
+                        width={128}
+                        height={128}
+                        className="object-contain"
+                      />
+                    </div>
+                    <p className="text-lg text-gray-text-muted">Premium Design Studio</p>
                   </div>
                 </div>
               </div>

@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const About: React.FC = () => {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
@@ -19,12 +20,18 @@ const About: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-cyan-primary/30 glass h-96">
-              <div className="w-full h-full bg-gradient-to-br from-dark-surface to-dark-surface-light flex items-center justify-center">
-                <div className="text-center text-gray-text-muted">
-                  <div className="text-6xl mb-4">🏢</div>
-                  <p className="text-lg">Afghan Design Team</p>
+            <div className="relative rounded-2xl overflow-hidden border border-cyan-primary/30 glass h-96 flex items-center justify-center">
+              <div className="w-full h-full bg-gradient-to-br from-dark-surface to-dark-surface-light flex flex-col items-center justify-center">
+                <div className="relative w-40 h-40 mb-4">
+                  <Image
+                    src="/logo-ads.png"
+                    alt="Afghan Design Solutions"
+                    width={160}
+                    height={160}
+                    className="object-contain"
+                  />
                 </div>
+                <p className="text-lg text-gray-text-muted">Afghan Design Team</p>
               </div>
             </div>
           </motion.div>
